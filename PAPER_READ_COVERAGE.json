@@ -1,0 +1,52 @@
+{
+  "paper": {
+    "url": "https://dhkim16.github.io/emphasis-checker/pdf/paper.pdf",
+    "pages": 11,
+    "layout_lines": 789,
+    "read_ranges": [
+      [
+        1,
+        280
+      ],
+      [
+        281,
+        550
+      ],
+      [
+        551,
+        649
+      ],
+      [
+        650,
+        789
+      ]
+    ],
+    "scope": "Full author version, all sections, figure captions and81references; rendered tables/figures not yet visually audited"
+  },
+  "supplement": {
+    "README": "Full1page read",
+    "system-details": "Full2pages116layoutlinesread including5sections4references",
+    "other_user_study_materials": "Inventory only; not read and not re-evaluated"
+  },
+  "source": {
+    "revision": "b53de8217c55e00c4285831db858442e7da91114",
+    "full_files_read": [
+      "README.md",
+      "public/js/prominent-feature-finder.js",
+      "public/third-party/rdp/rdp.js",
+      "public/js/utils.js",
+      "public/js/options.js",
+      "server/prominent_feature_finder.py"
+    ],
+    "partial_files": [
+      "public/js/controls.js (feature/size/slider matches only)"
+    ],
+    "not_claimed": "Full repository, NLP backend, human annotation replication or complete user study"
+  },
+  "observations": [
+    "Paper Section5.1 epsilon step.01 versus both released detector files.02",
+    "Supplement already discusses aspect ratio and near-extremum RDP artifacts",
+    "Main introduction63.41% text extraction versus evaluation57/81~70%; inconsistency retained, not re-evaluated",
+    "No root license in observed repository tree; upstream files remain private ignored inputs"
+  ]
+}

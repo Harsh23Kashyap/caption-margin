@@ -1,0 +1,59 @@
+{
+  "revision": "b53de8217c55e00c4285831db858442e7da91114",
+  "files": [
+    {
+      "path": "paper.pdf",
+      "url": "https://dhkim16.github.io/emphasis-checker/pdf/paper.pdf",
+      "bytes": 4731866,
+      "sha256": "c8ca42192e43dffbe3d8d031b24543e78c1c6a6e4b20538b5fdf451c6bed8893"
+    },
+    {
+      "path": "supplemental.zip",
+      "url": "https://dhkim16.github.io/emphasis-checker/zip/supplemental.zip",
+      "bytes": 5470017,
+      "sha256": "e9dcd9dc3e4e20ee0ae8938dc8c7f738072875adf4db4b9d5bccd160bcc82860"
+    },
+    {
+      "path": "upstream/README.md",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/README.md",
+      "bytes": 2530,
+      "sha256": "4986f3a4d56757ad6bc023a1d0eed6160aab965924017d2d3914f63385f08c8b"
+    },
+    {
+      "path": "upstream/public/js/prominent-feature-finder.js",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/public/js/prominent-feature-finder.js",
+      "bytes": 7218,
+      "sha256": "bf4df91d24b3373adc1a0e745af42a9180d3355651c8bb57abaa8753494a2e33"
+    },
+    {
+      "path": "upstream/public/third-party/rdp/rdp.js",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/public/third-party/rdp/rdp.js",
+      "bytes": 2272,
+      "sha256": "52b2e2c457c9b69c72a06a627cfcaab7c85633bed54f351df525b0d55c15d12a"
+    },
+    {
+      "path": "upstream/server/prominent_feature_finder.py",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/server/prominent_feature_finder.py",
+      "bytes": 11578,
+      "sha256": "7908efbcbd11d57f124c6cbce07c08043a129d74c435801875da1d2f9dd8fc6f"
+    },
+    {
+      "path": "upstream/public/js/utils.js",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/public/js/utils.js",
+      "bytes": 3828,
+      "sha256": "f2f335abd10580ecc79442bbbeb4695bfb52ba3cf224eb7b259ddab17f3c593e"
+    },
+    {
+      "path": "upstream/public/js/options.js",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/public/js/options.js",
+      "bytes": 203,
+      "sha256": "21b10c5adf18a750d37c9bafdbd0c2a29d116f0cc63e3b607f3de47a074f816b"
+    },
+    {
+      "path": "upstream/public/js/controls.js",
+      "url": "https://raw.githubusercontent.com/dhkim16/EmphasisChecker-release/b53de8217c55e00c4285831db858442e7da91114/public/js/controls.js",
+      "bytes": 16279,
+      "sha256": "04f815fddabde8b0c2b00201967a8fcf260053965adaac5a85182f4bfb2fa491"
+    }
+  ]
+}
