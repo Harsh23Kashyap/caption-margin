@@ -1,0 +1,5 @@
+{
+  "completed": 0,
+  "message": "ReferenceError: data_range is not defined",
+  "stack": "evalmachine.<anonymous>:173\n    data_range = metadata['range']\n               ^\n\nReferenceError: data_range is not defined\n    at _getProminentFeatures (evalmachine.<anonymous>:173:16)\n    at evalmachine.<anonymous>:1:181\n    at evalmachine.<anonymous>:1:275\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at native (file:///Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/maneesh-agrawala/study/native.mjs:26:24)\n    at file:///Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/maneesh-agrawala/study/run.mjs:20:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)"
+}

@@ -16,7 +16,7 @@ export const variant={step:.001,preliminary_simplification:false,source_sha256:c
 const environments={};
 for(const [name,source] of [['native',original],['fine',fine]]) {
   const ctx=vm.createContext({console});
-  vm.runInContext(read('public/js/utils.js')+'\n'+read('public/third-party/rdp/rdp.js')+'\n'+source,ctx);
+  for(const script of [read('public/js/utils.js'),read('public/third-party/rdp/rdp.js'),source])vm.runInContext(script,ctx);
   vm.runInContext('var distance_operations=0; var original_distance=sqSegmentDist; sqSegmentDist=function(...args){distance_operations++;return original_distance(...args)};',ctx);
   environments[name]=ctx;
 }
