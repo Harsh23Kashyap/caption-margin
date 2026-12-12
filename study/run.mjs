@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {native,variant} from './native.mjs';
 import {continuous,rank,identity} from './continuous.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const rows=JSON.parse(fs.readFileSync(root+'INPUTS.json')).cases;
+const rows=JSON.parse(fs.readFileSync(root+(process.argv[3]||'INPUTS.json'))).cases;
 const out=process.argv[2]||root+'results/native-main';fs.mkdirSync(out,{recursive:true});
 function features(r,result) {
   return result.features.filter(f=>f.prominence>1e-5).map(f=>{

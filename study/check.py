@@ -47,9 +47,9 @@ def id_of(f):return f"{f['kind']}:{f['a']}:{f['b']}"
 def rank_id(k,scores):
     kind,a,b=k.split(':');return (-scores[k],0 if kind=='point' else 1,int(a),int(b))
 def top(scores):return sorted(scores,key=lambda k:rank_id(k,scores))[:5]
-def main(folder):
-    inputs=json.loads((ROOT/'INPUTS.json').read_text());rows=json.loads((folder/'records.json').read_text());assert len(rows)==inputs['expected_cases']==576
-    done=json.loads((folder/'COMPLETE.json').read_text());assert done['complete'] and done['cases']==576
+def main(folder,input_file="INPUTS.json"):
+    inputs=json.loads((ROOT/input_file).read_text());rows=json.loads((folder/'records.json').read_text());assert len(rows)==inputs['expected_cases']
+    done=json.loads((folder/'COMPLETE.json').read_text());assert done['complete'] and done['cases']==len(rows)
     per_case=[];max_error=0
     for source,result in zip(inputs['cases'],rows):
         assert source['id']==result['id'];ref,points,intervals=direct_reference(source)
@@ -64,7 +64,7 @@ def main(folder):
         if (source['id']+1)%48==0:print('Checked',source['id']+1,flush=True)
     def aggregate(group):
         return {'cases':len(group),**{k:sum(r[k] for r in group)/len(group) for k in ['native_mean_absolute_score_error','fine_mean_absolute_score_error','continuous_mean_absolute_score_error']},**{k:sum(r[k] for r in group) for k in ['native_top5_disagreement','fine_top5_disagreement','native_distance_operations','fine_distance_operations','continuous_distance_operations']}}
-    summary=aggregate(per_case);summary.update({'max_independent_lifetime_error':max_error,'scale_double_equal_cases':576,'by_family':{str(k):aggregate([r for r in per_case if r['family']==k]) for k in range(12)},'by_length':{str(k):aggregate([r for r in per_case if r['n']==k]) for k in [49,51,101]},'by_aspect_ratio':{str(k):aggregate([r for r in per_case if r['aspect_ratio']==k]) for k in [.5,1,2,4]},'scope':'Geometric numerical persistence on authored curves; no human prominence, NLP extraction or caption quality gain established.'})
+    summary=aggregate(per_case);summary.update({'max_independent_lifetime_error':max_error,'scale_double_equal_cases':len(rows),'by_family':{str(k):aggregate([r for r in per_case if r['family']==k]) for k in range(12)},'by_length':{str(k):aggregate([r for r in per_case if r['n']==k]) for k in sorted({r['n'] for r in per_case})},'by_aspect_ratio':{str(k):aggregate([r for r in per_case if r['aspect_ratio']==k]) for k in [.5,1,2,4]},'scope':'Geometric numerical persistence on authored curves; no human prominence, NLP extraction or caption quality gain established.'})
     (folder/'independent-cases.json').write_text(json.dumps(per_case,separators=(',',':'))+'\n');(folder/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(aggregate(per_case),indent=2))
 
-if __name__=='__main__':main(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'results/native-main')
+if __name__=='__main__':main(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'results/native-main',sys.argv[2] if len(sys.argv)>2 else 'INPUTS.json')
