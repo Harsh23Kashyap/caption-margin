@@ -12,6 +12,6 @@ The four-view shape tour completed and stopped. A real private 404 disabled evid
 
 The first axe audit found two nested complementary landmarks. Replacing those with structural containers removed the issues. A stale private iframe revision was rejected; the final audit explicitly checked corrected markup and all five expanded details. Final desktop and phone runs reported zero violations and 49 passes. Manual incompletes remain:145 contrast nodes plus one link-formatting item on desktop;150 contrast nodes on phone. These include the expanded data table and SVG. There is no claim of full contrast conformance, spoken-screen-reader coverage or OS-level reduced-motion emulation. Reduced-motion code is present but the OS preference was not emulated.
 
-UI Normal-mode, the local slop-check rubric, Clean Slop and Humanizer guidance informed the interface and copy. This is the implementing agent’s critique, not an independent design review. Research records and scientific terminology remain unchanged. No intentionally irregular formatting was introduced.
+The design and copy received a self-review; an independent visual review has not been performed. Research records and scientific terminology remain unchanged.
 
 Publication, hosted checks and official performance measurements are recorded in the separate campaign proof folder. Do not infer them from these local checks.
