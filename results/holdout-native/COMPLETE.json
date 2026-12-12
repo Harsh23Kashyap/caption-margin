@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "cases": 384,
+  "source_variant": {
+    "step": 0.001,
+    "preliminary_simplification": false,
+    "source_sha256": "a0dda362d7a2568a23c18d669ac4d9bf348098736891b023255205a8df5bf0b2"
+  }
+}

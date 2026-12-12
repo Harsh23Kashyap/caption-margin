@@ -1,0 +1,29 @@
+{
+  "scope": "384-case asymmetric followup only; original independent validation failed",
+  "artifacts": [
+    {
+      "file": "records.json",
+      "sha256": "4673c101e61a05be25416de58aa18d6b0931911db6400f09053b49127114168a",
+      "bytes": 11888906,
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "COMPLETE.json",
+      "sha256": "e8a1ccb608db23512b4ecf5550b1902325903c9dee1164344e88ee4073c06e69",
+      "bytes": 214,
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "summary.json",
+      "sha256": "2ce95d449f14ab410e166a1455ce270d1bb4e8b8c46eda6797b430453f12af7a",
+      "bytes": 8607,
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "independent-cases.json",
+      "sha256": "1a8c1911aa42b0d7ac8dee5308b0943109f8c4795f039e1e4c72f71b7e804639",
+      "bytes": 254401,
+      "fresh_byte_equal": true
+    }
+  ]
+}
