@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A chart-caption review desk and a numerical study of RDP feature lifetimes related to EmphasisChecker."
+    />
+    <title>Caption Margin · Give the caption a second look</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to chart review</a>
+    <header>
+      <a class="wordmark" href="#"
+        >Caption <i>Margin</i><span>A chart review study</span></a
+      ><a href="https://github.com/Harsh23Kashyap/caption-margin"
+        >Code & records ↗</a
+      >
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">Related to EmphasisChecker · Stanford</p>
+          <h1>Give the caption<br />a second <em>look.</em></h1>
+          <p class="lead">
+            The data stays the same. The shape of the chart changes. Check what
+            happens to the feature you want to describe.
+          </p>
+          <a class="primary" href="#desk"
+            >Review a chart <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="finding">
+          <p class="eyebrow">What this study establishes</p>
+          <p class="large-number">384<span>authored cases</span></p>
+          <p>
+            The continuous calculation agreed with an independent geometric
+            reference in a new asymmetric followup.
+          </p>
+          <p class="caution">
+            <strong>Keep the limitation in view.</strong> The original 576-case
+            suite failed validation near tied RDP splits. This is numerical
+            work, with no reader-perception or caption-quality gain established.
+          </p>
+          <a href="#failure">Read the failed check ↓</a>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Editorial desk</p>
+            <h2>What does your caption point to?</h2>
+          </div>
+          <p>
+            Pick a feature, then change the chart’s shape.<br />Your target
+            stays selected across views.
+          </p>
+        </div>
+        <div id="loading" role="status">
+          Loading and verifying the saved evidence…
+        </div>
+        <button id="retry" hidden>Retry loading evidence</button>
+        <div class="selectors">
+          <label>Curve family<select id="family" disabled></select></label
+          ><label
+            >Variant<select id="variant" disabled>
+              <option value="4">Variant 4</option>
+              <option value="5">Variant 5</option>
+              <option value="6">Variant 6</option>
+              <option value="7">Variant 7</option>
+            </select></label
+          ><label
+            >Samples<select id="samples" disabled>
+              <option value="53">53 points</option>
+              <option value="103">103 points</option>
+            </select></label
+          ><label
+            >Feature calculation<select id="method" disabled>
+              <option value="continuous">Continuous calculation</option>
+              <option value="native">Released detector</option>
+              <option value="fine">Finer-grid source variant</option>
+            </select></label
+          >
+        </div>
+        <div id="work" hidden>
+          <div class="chart-heading">
+            <p id="case-label"></p>
+            <div class="ratios" role="group" aria-label="Plot width to height">
+              <button data-ratio="0">1:2</button
+              ><button data-ratio="1">1:1</button
+              ><button data-ratio="2">2:1</button
+              ><button data-ratio="3">4:1</button>
+            </div>
+          </div>
+          <div class="desk-grid">
+            <div class="visual">
+              <svg
+                id="chart"
+                role="img"
+                aria-labelledby="chart-title chart-desc"
+                viewBox="0 0 650 410"
+              ></svg>
+              <div class="chart-legend">
+                <span><b class="line-key"></b>Authored curve</span
+                ><span><b class="target-key"></b>Manual target</span
+                ><button id="tour">Play four shapes</button>
+              </div>
+              <p id="tour-status" class="small" aria-live="off">
+                The tour stops after four views.
+              </p>
+              <p class="small">
+                The plot preserves its selected width-to-height ratio. Axis
+                ranges remain fixed. Resizing this page scales the whole figure;
+                it does not change the selected geometry.
+              </p>
+              <h3>Five highest-scoring features</h3>
+              <div
+                id="features"
+                class="feature-list"
+                role="group"
+                aria-label="Choose a saved feature as your manual target"
+              ></div>
+              <p class="small">
+                Scores measure geometric ε-persistence. They are not
+                probabilities or human prominence ratings.
+              </p>
+            </div>
+            <div class="editor">
+              <p class="eyebrow">Target selected manually</p>
+              <h3 id="target-label"></h3>
+              <p id="target-verdict" role="status"></p>
+              <div class="target-inputs">
+                <label
+                  >Start sample<input
+                    id="start"
+                    type="number"
+                    min="0"
+                    value="0" /></label
+                ><label
+                  >End sample<input
+                    id="end"
+                    type="number"
+                    min="0"
+                    value="0" /></label
+                ><button id="apply-target">Set target</button>
+              </div>
+              <p id="target-error" role="status"></p>
+              <p class="small">
+                Sample indices start at 0. Equal endpoints select a point;
+                different endpoints select a trend. A target can be absent from
+                the saved ranking.
+              </p>
+              <label
+                >Caption draft<textarea
+                  id="caption"
+                  rows="4"
+                  placeholder="Write what you want a reader to notice."
+                ></textarea>
+              </label>
+              <p class="small">
+                Your draft is not parsed or graded. Select its target explicitly
+                above.
+              </p>
+              <label
+                >Review note<textarea
+                  id="note"
+                  rows="3"
+                  placeholder="Would you keep this chart shape? Why?"
+                ></textarea>
+              </label>
+              <p id="storage" role="status"></p>
+              <button id="reset">Restore the first saved target</button>
+            </div>
+          </div>
+          <div class="comparison">
+            <div>
+              <p class="eyebrow">Same target · four geometries</p>
+              <h3>Does it stay in the top five?</h3>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Manual target across chart shapes"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Plot shape</th>
+                      <th scope="col">Rank</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Top five?</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ratio-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="export">
+              <h3>Keep an editorial record.</h3>
+              <p>
+                Download the data, saved detector results and your review. Notes
+                stay on this device.
+              </p>
+              <button id="export-review">Download review · JSON</button
+              ><button id="export-curve">Download curve · CSV</button
+              ><button id="export-features">
+                Download all four feature views · CSV
+              </button>
+            </div>
+          </div>
+          <details>
+            <summary>Underlying curve and saved feature scores</summary>
+            <p>
+              Exact authored values for the current curve. The CSV includes all
+              samples.
+            </p>
+            <div
+              class="table-scroll data-table"
+              tabindex="0"
+              role="region"
+              aria-label="Authored curve data"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Sample</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Value</th>
+                  </tr>
+                </thead>
+                <tbody id="data-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="research">
+        <p class="eyebrow">02 / Evidence before claims</p>
+        <h2>A smaller numerical error.<br />A boundary that still matters.</h2>
+        <p>
+          The 384-case followup measures agreement with a geometric reference. A
+          finer ε grid is a stronger control than the release’s 0.02 step. Our
+          continuous calculation removes the grid approximation on this
+          followup, but uses more distance evaluations than the release.
+        </p>
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Followup score error and distance operations"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Mean score error</th>
+                <th scope="col">Top-five disagreement</th>
+                <th scope="col">Distance evaluations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Released detector</th>
+                <td>0.003426</td>
+                <td>193 / 384</td>
+                <td>156,259</td>
+              </tr>
+              <tr>
+                <th scope="row">Finer-grid variant</th>
+                <td>0.000788</td>
+                <td>39 / 384</td>
+                <td>17,100,592</td>
+              </tr>
+              <tr>
+                <th scope="row">Continuous calculation</th>
+                <td>1.29 × 10⁻¹⁷</td>
+                <td>0 / 384</td>
+                <td>183,284</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">
+          Distance-operation counts exclude other work and do not establish
+          elapsed-time speedups. Top-five disagreement uses a common
+          deterministic tie order and does not establish perceptual preference.
+        </p>
+        <details id="failure">
+          <summary>The original validation failure: what went wrong?</summary>
+          <p>
+            The original 576-case suite completed native execution. Its
+            independent check stopped at zero-based case 16: nearly equal
+            distances on a symmetric curve led independently expressed
+            floating-point arithmetic to choose different recursive splits. Some
+            feature lifetimes differed by about 0.00085, above the registered
+            1e-10 tolerance.
+          </p>
+          <p>
+            The failure remains unresolved. We registered a new 384-case
+            asymmetric population before its scoring and kept both formulas
+            unchanged. Passing that followup does not validate the original
+            population or establish exact behavior near ties.
+          </p>
+          <button id="failure-button" disabled>
+            Inspect the saved failure witness
+          </button>
+          <div id="failure-witness" hidden></div>
+        </details>
+        <details>
+          <summary>
+            How the continuous calculation and independent check work
+          </summary>
+          <p>
+            Each RDP split identifies the farthest point from a finite line
+            segment. The calculation builds this recursive hierarchy once, using
+            the smallest split distance along each ancestor path as an interior
+            point’s lifetime, capped at ε = 0.25. Trend lifetimes follow from
+            endpoint and interior-point lifetimes.
+          </p>
+          <p>
+            The Python reference independently expresses the geometry and runs
+            direct RDP over the intervals between critical ε events. It
+            integrates point and adjacent-segment presence without importing the
+            candidate or native helper. Maximum followup discrepancy was 1.39 ×
+            10⁻¹⁶. Four fresh-run artifacts reproduced byte for byte.
+          </p>
+          <p>
+            The source variant changes ε step to 0.001 and disables preliminary
+            simplification. It is explicitly modified. The released JavaScript
+            and RDP helper remain unchanged. The NLP extractor, Python detector
+            and original human study were not executed.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Population, scope and what this adds to EmphasisChecker
+          </summary>
+          <p>
+            The followup contains twelve authored curve families, four new
+            parameter variants, lengths 53 and 103, and four aspect ratios. A
+            declared SHA256 perturbation of at most 1e-6 per point breaks exact
+            symmetries. All methods receive the same series and chart geometry.
+            Doubling both dimensions preserved native results in all 384 cases.
+          </p>
+          <p>
+            The paper and supplement already discuss geometry-sensitive
+            prominence, aspect ratios and RDP artifacts. This project adds a
+            bounded continuous-lifetime comparison and a manual editorial review
+            application. It does not establish better captions, reader
+            takeaways, arbitrary-text extraction or general robustness near tied
+            splits.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, source and reproduction records</summary>
+          <p>
+            Related work: Kim, Choi, Kim, Setlur and Agrawala,
+            <a href="https://dhkim16.github.io/emphasis-checker/"
+              >EmphasisChecker: A Tool for Guiding Chart and Caption Emphasis</a
+            >. We read the full 11-page author version, its two-page
+            system-details supplement and selected implementation files. We do
+            not claim a full repository or user-study replication.
+          </p>
+          <p>
+            Source:
+            <a
+              href="https://github.com/dhkim16/EmphasisChecker-release/tree/b53de8217c55e00c4285831db858442e7da91114"
+              >pinned release b53de821</a
+            >. No root license declaration was present in the observed tree, so
+            implementation and paper inputs remain private. This project
+            publishes our own code, authored inputs, numerical outputs,
+            protocols and checkers in the
+            <a href="https://github.com/Harsh23Kashyap/caption-margin"
+              >research repository</a
+            >.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent chart review study</span
+      ><a href="mailto:harsh.kashyap2001@gmail.com">Contact</a>
+    </footer>
+  </body>
+</html>
